@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pain-to-Product Outline Generator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* 🎨 CSS Variables & Base Styles (Retained for Elegance) */
+        :root {
+            --primary-color: #5C6BC0; /* Indigo */
+            --primary-hover: #4F5BAA;
+            --bg-color: #f8f9fa;
+            --card-bg-color: #ffffff;
+            --text-color: #343a40;
+            --shadow-light: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --shadow-hover: 0 6px 16px rgba(0, 0, 0, 0.12);
+            --border-radius: 12px;
+            --transition-speed: 0.3s;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+        }
+
+        /* 💡 Main Container */
+        .container {
+            width: 100%;
+            max-width: 800px; /* Slightly narrower focus */
+            margin: 0 auto;
+        }
+
+        h1 {
+            color: var(--primary-color);
+            text-align: center;
+            margin-bottom: 30px;
+            font-weight: 700;
+        }
+
+        /* 📝 Input Form Section */
+        .form-section {
+            background-color: var(--card-bg-color);
+            padding: 30px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-light);
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--text-color);
+        }
+
+        input[type="text"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ced4da;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 16px;
+            transition: border-color var(--transition-speed);
+        }
+
+        input[type="text"]:focus,
+        textarea:focus,
+        select:focus {
+            border-color: var(--primary-color);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(92, 107, 192, 0.2);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        /* ⚙️ Button Styling & Animations */
+        .btn-submit {
+            display: block;
+            width: 100%;
+            padding: 14px 20px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color var(--transition-speed), transform var(--transition-speed);
+        }
+
+        .btn-submit:hover:not(:disabled) {
+            background-color: var(--primary-hover);
+            transform: translateY(-2px);
+        }
+
+        .btn-submit:disabled {
+            background-color: #adb5bd;
+            cursor: not-allowed;
+        }
+
+        /* ⏳ Loading Animation */
+        .spinner {
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            border-top: 4px solid white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            animation: spin 1s linear infinite;
+            display: inline-block;
+            vertical-align: middle;
+            margin-left: 10px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* 📄 Results Section (Card) */
+        .results-section {
+            background-color: var(--card-bg-color);
+            padding: 30px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-light);
+            min-height: 150px;
+            opacity: 0; 
+            transition: opacity 0.5s ease-in-out;
+        }
+
+        .results-section.visible {
+            opacity: 1;
+        }
+
+        .results-section h2 {
+            margin-top: 0;
+            color: var(--primary-color);
+            border-bottom: 2px solid #e9ecef;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        .results-content {
+            white-space: pre-wrap; 
+            font-size: 1rem;
+        }
+
+        /* 📱 Media Queries for Responsiveness */
+        @media (max-width: 600px) {
+            body {
+                padding: 10px;
+            }
+
+            .form-section,
+            .results-section {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 24px;
+                margin-bottom: 20px;
+            }
+
+            .btn-submit {
+                font-size: 16px;
+                padding: 12px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎯 Pain-Point to Product Structure Builder</h1>
+
+        <div class="form-section">
+            <form id="outlineForm">
+                <div class="form-group">
+                    <label for="pain_points">💔 Avatar Pain Points (List 3-5 distinct pain points, separated by a newline)</label>
+                    <textarea id="pain_points" name="pain_points" placeholder="1. I struggle to find high-paying freelance clients.
+2. I waste hours managing invoices and proposals.
+3. I don't know how to price my services effectively." required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="product_format">📚 Select Product Format</label>
+                    <select id="product_format" name="product_format" required>
+                        <option value="" disabled selected>Choose a format...</option>
+                        <option value="ebook">Ebook</option>
+                        <option value="course">Course</option>
+                        <option value="template">Template Pack</option>
+                        <option value="toolkit">Toolkit</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn-submit" id="submitBtn">
+                    Get Structured Product Outline
+                </button>
+            </form>
+        </div>
+
+        <div class="results-section" id="resultsSection">
+            <h2>📜 Generated Product Outline</h2>
+            <div id="resultsContent" class="results-content">
+                Input your audience's pain points and the desired format above to generate a solution-focused product structure.
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Set the URL of your deployed Google Apps Script Web App here
+        const GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbyo3p9ySz8drRsQ8Nwp6x2DQrM31qgXbWKAQaZ-wCTztL2l0Px6ifmXDs2rvbX9NTd3/exec'; 
+        // Example: https://script.google.com/macros/s/AKfycb.../exec
+
+        const form = document.getElementById('outlineForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const resultsSection = document.getElementById('resultsSection');
+        const resultsContent = document.getElementById('resultsContent');
+
+        form.addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            // 1. UI State: Disable button and show loading spinner
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = 'Structuring Product... <span class="spinner"></span>';
+            resultsContent.innerHTML = 'Processing request...';
+            resultsSection.classList.remove('visible');
+
+            try {
+                // 2. Prepare Form Data (key for CORS bypass in GAS)
+                const formData = new FormData(form);
+                
+                // Convert formData to a URLSearchParams string for the fetch body
+                const params = new URLSearchParams();
+                for (const [key, value] of formData.entries()) {
+                    params.append(key, value);
+                }
+
+                // 3. API Call to Google Apps Script
+                const response = await fetch(GAS_WEB_APP_URL, {
+                    method: 'POST',
+                    mode: 'cors',
+                    cache: 'no-cache',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded'
+                    },
+                    body: params.toString() // Send data as URL-encoded form data
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                
+                // The GAS script returns a JSON object: { content: "..." }
+                const result = await response.json();
+
+                // 4. Update Results
+                if (result.content) {
+                    resultsContent.textContent = result.content;
+                } else {
+                    resultsContent.textContent = 'Error: The API returned an unexpected response.';
+                }
+
+            } catch (error) {
+                console.error('Fetch error:', error);
+                resultsContent.textContent = 'An error occurred while fetching the outline. Please check the Console and the GAS logs.';
+            } finally {
+                // 5. UI State: Re-enable button and show results
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = 'Get Structured Product Outline';
+                resultsSection.classList.add('visible');
+            }
+        });
+
+        // Initial check to ensure the URL is updated
+        window.onload = () => {
+             if (GAS_WEB_APP_URL === 'YOUR_DEPLOYED_GOOGLE_APPS_SCRIPT_URL') {
+                resultsContent.innerHTML = '⚠️ **Setup Required:** Please update the `GAS_WEB_APP_URL` variable in the JavaScript section with your deployed Google Apps Script URL.';
+                resultsSection.classList.add('visible');
+                submitBtn.disabled = true;
+            }
+        };
+    </script>
+</body>
+</html>
